@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Phân loại nấm · Đề tài 14</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="model_data.js"></script>
+  <script defer src="forest.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap hero-content">
+      <div>
+        <p class="overline">Đề tài 14 <span aria-hidden="true">/</span> UCI Mushroom</p>
+        <h1>Phân loại nấm</h1>
+        <p class="subtitle">Chọn một mẫu và đối chiếu dự đoán với nhãn trong dữ liệu UCI.</p>
+      </div>
+      <div class="hero-model">
+        <span>Mô hình</span>
+        <strong>Random Forest</strong>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap workbench">
+    <section class="panel sample-panel" aria-labelledby="sample-heading">
+      <div class="panel-heading">
+        <h2 id="sample-heading">Mẫu kiểm thử</h2>
+        <span class="counter" id="sample-count"></span>
+      </div>
+
+      <form id="sample-form" autocomplete="off">
+        <label for="sample-input">Số thứ tự mẫu</label>
+        <div class="input-row">
+          <input id="sample-input" type="number" min="1" step="1" value="1" required>
+          <button class="secondary" type="submit">Hiện mẫu</button>
+        </div>
+      </form>
+      <div class="presets" id="presets" aria-label="Mẫu chọn nhanh"></div>
+
+      <div class="feature-area">
+        <div class="panel-heading feature-heading">
+          <h3>Thuộc tính mẫu</h3>
+          <span id="current-sample"></span>
+        </div>
+        <dl class="feature-grid" id="feature-grid"></dl>
+        <details id="feature-details">
+          <summary id="feature-summary">Xem đầy đủ thuộc tính</summary>
+          <dl class="feature-list" id="feature-list"></dl>
+        </details>
+      </div>
+
+      <button class="primary" id="predict-button" type="button">Chạy dự đoán</button>
+      <p class="error" id="error" role="alert" hidden></p>
+    </section>
+
+    <section class="panel result-panel" aria-labelledby="result-heading">
+      <h2 id="result-heading">Kết quả dự đoán</h2>
+      <div class="result-stage" aria-live="polite">
+        <p class="waiting" id="waiting">Bấm <strong>Chạy dự đoán</strong> để xem nhãn của mẫu đã chọn.</p>
+        <div id="prediction" hidden>
+          <p class="status" id="match-status"></p>
+          <div class="comparison">
+            <div class="label-card machine">
+              <p>Máy dự đoán</p>
+              <strong class="class-code" id="predicted-code"></strong>
+              <span id="predicted-name"></span>
+            </div>
+            <div class="label-card ground">
+              <p>Nhãn UCI</p>
+              <strong class="class-code" id="actual-code"></strong>
+              <span id="actual-name"></span>
+            </div>
+          </div>
+          <div class="score">
+            <p id="scores"></p>
+            <div class="score-track" id="score-track" aria-hidden="true"><span></span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="evaluation">
+        <h3 id="evaluation-heading">Đánh giá mô hình</h3>
+        <dl class="metrics">
+          <div>
+            <dt>Độ chính xác</dt>
+            <dd id="accuracy"></dd>
+          </div>
+          <div>
+            <dt>Lỗi p thành e (FP)</dt>
+            <dd id="false-positive"></dd>
+          </div>
+        </dl>
+        <p class="metric-scope" id="metric-scope"></p>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">Demo sử dụng các mẫu có sẵn trong bộ dữ liệu UCI.</footer>
+  <noscript><p class="wrap error">Bật JavaScript trong trình duyệt để chạy demo.</p></noscript>
+</body>
+</html>
